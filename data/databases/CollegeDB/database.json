@@ -1,0 +1,9 @@
+{
+  "name": "CollegeDB",
+  "description": "Sample University Academic Database for Viva Demo",
+  "created_at": "2026-11-25 20:47:08",
+  "tables": [
+    "Students",
+    "Courses"
+  ]
+}

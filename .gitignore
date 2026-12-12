@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Pytest & IDE
+.pytest_cache/
+.vscode/
+.idea/
+
+# Distribution & Build
+build/
+dist/
+*.spec
+*.egg-info/
+*.tmp
+
+# MiniDB Generated Database data (Optional, keeping demo db)
+# data/databases/*.tmp

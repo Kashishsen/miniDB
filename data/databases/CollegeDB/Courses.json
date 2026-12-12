@@ -1,0 +1,66 @@
+{
+  "name": "Courses",
+  "schema": [
+    {
+      "name": "course_code",
+      "data_type": "STRING",
+      "is_primary_key": true,
+      "is_nullable": false,
+      "default_value": null
+    },
+    {
+      "name": "title",
+      "data_type": "STRING",
+      "is_primary_key": false,
+      "is_nullable": false,
+      "default_value": null
+    },
+    {
+      "name": "credits",
+      "data_type": "INT",
+      "is_primary_key": false,
+      "is_nullable": false,
+      "default_value": null
+    },
+    {
+      "name": "instructor",
+      "data_type": "STRING",
+      "is_primary_key": false,
+      "is_nullable": false,
+      "default_value": null
+    }
+  ],
+  "records": [
+    {
+      "course_code": "CS201",
+      "title": "Data Structures & Algorithms",
+      "credits": 4,
+      "instructor": "Dr. Mehta"
+    },
+    {
+      "course_code": "CS202",
+      "title": "Database Management Systems",
+      "credits": 4,
+      "instructor": "Prof. Singhal"
+    },
+    {
+      "course_code": "CS203",
+      "title": "Object Oriented Programming",
+      "credits": 3,
+      "instructor": "Dr. Sen"
+    },
+    {
+      "course_code": "CS204",
+      "title": "Web Application Development",
+      "credits": 3,
+      "instructor": "Prof. Joshi"
+    }
+  ],
+  "indexes": [
+    {
+      "column": "course_code",
+      "type": "HASH",
+      "size": 4
+    }
+  ]
+}

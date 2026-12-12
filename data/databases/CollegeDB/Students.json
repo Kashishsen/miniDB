@@ -1,0 +1,125 @@
+{
+  "name": "Students",
+  "schema": [
+    {
+      "name": "student_id",
+      "data_type": "INT",
+      "is_primary_key": true,
+      "is_nullable": false,
+      "default_value": null
+    },
+    {
+      "name": "name",
+      "data_type": "STRING",
+      "is_primary_key": false,
+      "is_nullable": false,
+      "default_value": null
+    },
+    {
+      "name": "age",
+      "data_type": "INT",
+      "is_primary_key": false,
+      "is_nullable": false,
+      "default_value": null
+    },
+    {
+      "name": "gpa",
+      "data_type": "FLOAT",
+      "is_primary_key": false,
+      "is_nullable": false,
+      "default_value": null
+    },
+    {
+      "name": "major",
+      "data_type": "STRING",
+      "is_primary_key": false,
+      "is_nullable": false,
+      "default_value": null
+    },
+    {
+      "name": "is_active",
+      "data_type": "BOOLEAN",
+      "is_primary_key": false,
+      "is_nullable": true,
+      "default_value": true
+    }
+  ],
+  "records": [
+    {
+      "student_id": 101,
+      "name": "Aarav Sharma",
+      "age": 20,
+      "gpa": 3.85,
+      "major": "Computer Science",
+      "is_active": true
+    },
+    {
+      "student_id": 102,
+      "name": "Diya Patel",
+      "age": 21,
+      "gpa": 3.92,
+      "major": "Data Analytics",
+      "is_active": true
+    },
+    {
+      "student_id": 103,
+      "name": "Rohan Verma",
+      "age": 19,
+      "gpa": 3.2,
+      "major": "Computer Applications",
+      "is_active": true
+    },
+    {
+      "student_id": 104,
+      "name": "Ananya Sen",
+      "age": 22,
+      "gpa": 3.75,
+      "major": "Information Tech",
+      "is_active": false
+    },
+    {
+      "student_id": 105,
+      "name": "Karan Malhotra",
+      "age": 20,
+      "gpa": 3.45,
+      "major": "Computer Science",
+      "is_active": true
+    },
+    {
+      "student_id": 106,
+      "name": "Sneha Roy",
+      "age": 21,
+      "gpa": 3.68,
+      "major": "Software Eng",
+      "is_active": true
+    },
+    {
+      "student_id": 107,
+      "name": "Vikram Rao",
+      "age": 23,
+      "gpa": 2.95,
+      "major": "Computer Applications",
+      "is_active": false
+    },
+    {
+      "student_id": 108,
+      "name": "Pooja Hegde",
+      "age": 20,
+      "gpa": 3.88,
+      "major": "Data Analytics",
+      "is_active": true
+    }
+  ],
+  "indexes": [
+    {
+      "column": "student_id",
+      "type": "HASH",
+      "size": 8
+    },
+    {
+      "column": "gpa",
+      "type": "BST",
+      "size": 8
+    }
+  ]
+}
