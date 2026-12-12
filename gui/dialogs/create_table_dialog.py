@@ -28,7 +28,7 @@ class CreateTableDialog(ctk.CTkToplevel):
     def __init__(self, parent, on_create: Callable[[str, Schema], None]):
         super().__init__(parent)
         self.title("Create Table Schema")
-        self.geometry("640x520")
+        self.geometry("640x600")
         self.resizable(False, False)
         self.configure(fg_color=COLOR_BG_DARK)
         self.on_create = on_create
@@ -46,7 +46,7 @@ class CreateTableDialog(ctk.CTkToplevel):
         ph = parent.winfo_height()
         px = parent.winfo_x()
         py = parent.winfo_y()
-        w, h = 640, 520
+        w, h = 640, 600
         x = px + (pw - w) // 2
         y = py + (ph - h) // 2
         self.geometry(f"{w}x{h}+{x}+{y}")
@@ -79,8 +79,13 @@ class CreateTableDialog(ctk.CTkToplevel):
         ).pack(anchor="w", padx=20, pady=(4, 4))
 
         # Scrollable Frame for dynamic columns
-        self.cols_scroll = ctk.CTkScrollableFrame(card, fg_color="#202327", height=240, corner_radius=8)
-        self.cols_scroll.pack(fill="both", expand=True, padx=20, pady=(0, 8))
+        self.cols_scroll = ctk.CTkScrollableFrame(card, fg_color="#202327", height=150, corner_radius=8)
+        self.cols_scroll.pack(
+        fill="both",
+        expand=False,
+        padx=20,
+        pady=(0, 8)
+        )
 
         # Add initial primary key column
         self._add_column_row(default_name="id", default_type="INT", default_pk=True)

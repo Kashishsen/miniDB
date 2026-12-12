@@ -1,0 +1,32 @@
+{
+  "name": "std",
+  "schema": [
+    {
+      "name": "id",
+      "data_type": "INT",
+      "is_primary_key": true,
+      "is_nullable": false,
+      "default_value": null
+    },
+    {
+      "name": "name",
+      "data_type": "STRING",
+      "is_primary_key": false,
+      "is_nullable": true,
+      "default_value": null
+    }
+  ],
+  "records": [
+    {
+      "id": 110,
+      "name": "Aman Gupta"
+    }
+  ],
+  "indexes": [
+    {
+      "column": "id",
+      "type": "HASH",
+      "size": 1
+    }
+  ]
+}
