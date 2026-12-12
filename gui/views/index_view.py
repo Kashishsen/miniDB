@@ -81,7 +81,7 @@ class IndexView(ctk.CTkFrame):
             values=["None"],
             width=140,
             height=32,
-            fg_color="#1E293B",
+            fg_color="#262A2F",
             command=self._on_table_selected,
         )
         self.table_menu.pack()
@@ -90,7 +90,7 @@ class IndexView(ctk.CTkFrame):
         c_box = ctk.CTkFrame(row, fg_color="transparent")
         c_box.pack(side="left", padx=12)
         ctk.CTkLabel(c_box, text="Column", font=(FONT_FAMILY, 10, "bold"), text_color=COLOR_TEXT_SECONDARY).pack(anchor="w")
-        self.col_menu = ctk.CTkOptionMenu(c_box, values=["None"], width=140, height=32, fg_color="#1E293B")
+        self.col_menu = ctk.CTkOptionMenu(c_box, values=["None"], width=140, height=32, fg_color="#262A2F")
         self.col_menu.pack()
 
         # Index Type selector
@@ -102,7 +102,7 @@ class IndexView(ctk.CTkFrame):
             values=["HASH (O(1) Equality)", "BST (O(log N) Ordered/Range)"],
             width=200,
             height=32,
-            fg_color="#1E293B",
+            fg_color="#262A2F",
         )
         self.type_menu.pack()
 
@@ -126,8 +126,8 @@ class IndexView(ctk.CTkFrame):
             b_box,
             text="🔄 Rebuild All",
             font=(FONT_FAMILY, 10),
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=100,
             height=32,
             command=self._on_rebuild_indexes,
@@ -155,7 +155,7 @@ class IndexView(ctk.CTkFrame):
             text_color=COLOR_TEXT_PRIMARY,
         ).grid(row=0, column=0, sticky="w", padx=16, pady=12)
 
-        self.index_scroll = ctk.CTkScrollableFrame(left_panel, fg_color="#141B2D", corner_radius=8)
+        self.index_scroll = ctk.CTkScrollableFrame(left_panel, fg_color="#202327", corner_radius=8)
         self.index_scroll.grid(row=1, column=0, sticky="nsew", padx=16, pady=(0, 14))
 
         # Right: Academic Viva Notes
@@ -169,7 +169,7 @@ class IndexView(ctk.CTkFrame):
             text_color=COLOR_TEXT_PRIMARY,
         ).pack(anchor="w", padx=16, pady=12)
 
-        notes_scroll = ctk.CTkScrollableFrame(right_panel, fg_color="#141B2D", corner_radius=8)
+        notes_scroll = ctk.CTkScrollableFrame(right_panel, fg_color="#202327", corner_radius=8)
         notes_scroll.pack(fill="both", expand=True, padx=14, pady=(0, 14))
 
         viva_info = [
@@ -180,9 +180,9 @@ class IndexView(ctk.CTkFrame):
         ]
 
         for title, desc in viva_info:
-            box = ctk.CTkFrame(notes_scroll, fg_color="#1E293B", corner_radius=6)
+            box = ctk.CTkFrame(notes_scroll, fg_color="#262A2F", corner_radius=6)
             box.pack(fill="x", pady=4, padx=2)
-            ctk.CTkLabel(box, text=f"📌 {title}", font=(FONT_FAMILY, 10, "bold"), text_color="#93C5FD").pack(anchor="w", padx=10, pady=(6, 2))
+            ctk.CTkLabel(box, text=f"📌 {title}", font=(FONT_FAMILY, 10, "bold"), text_color="#A6E22E").pack(anchor="w", padx=10, pady=(6, 2))
             ctk.CTkLabel(box, text=desc, font=(FONT_FAMILY, 9), text_color=COLOR_TEXT_SECONDARY, justify="left", wraplength=220).pack(anchor="w", padx=10, pady=(0, 8))
 
     def refresh(self):
@@ -249,7 +249,7 @@ class IndexView(ctk.CTkFrame):
             itype = idx["type"]
             size = idx["size"]
 
-            card = ctk.CTkFrame(self.index_scroll, fg_color="#1E293B", corner_radius=8, height=65)
+            card = ctk.CTkFrame(self.index_scroll, fg_color="#262A2F", corner_radius=8, height=65)
             card.pack(fill="x", pady=4, padx=2)
 
             info_box = ctk.CTkFrame(card, fg_color="transparent")
@@ -287,7 +287,7 @@ class IndexView(ctk.CTkFrame):
                 card,
                 text="Drop Index",
                 font=(FONT_FAMILY, 10),
-                fg_color="#334155",
+                fg_color="#3A4047",
                 hover_color=COLOR_DANGER,
                 width=85,
                 height=28,

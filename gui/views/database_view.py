@@ -49,14 +49,14 @@ class DatabaseView(ctk.CTkFrame):
 
         ctk.CTkLabel(
             title_box,
-            text="📁 Databases Explorer",
+            text="Databases",
             font=(FONT_FAMILY, 18, "bold"),
             text_color=COLOR_TEXT_PRIMARY,
         ).pack(anchor="w")
 
         ctk.CTkLabel(
             title_box,
-            text="Manage database instances, switch active connection, or create new schemas.",
+            text="Create or open a database.",
             font=(FONT_FAMILY, 10),
             text_color=COLOR_TEXT_SECONDARY,
         ).pack(anchor="w")
@@ -67,10 +67,10 @@ class DatabaseView(ctk.CTkFrame):
 
         ctk.CTkButton(
             btn_box,
-            text="🔄 Refresh",
+            text="Refresh",
             font=(FONT_FAMILY, 11),
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=90,
             height=32,
             command=self.refresh,
@@ -78,10 +78,10 @@ class DatabaseView(ctk.CTkFrame):
 
         self.close_db_btn = ctk.CTkButton(
             btn_box,
-            text="Close Active DB",
+            text="Close Database",
             font=(FONT_FAMILY, 11),
-            fg_color="#475569",
-            hover_color="#64748B",
+            fg_color="#3A4047",
+            hover_color="#858D95",
             width=120,
             height=32,
             command=self._on_close_active_db,
@@ -90,7 +90,7 @@ class DatabaseView(ctk.CTkFrame):
 
         ctk.CTkButton(
             btn_box,
-            text="+ Create Database",
+            text="+ New Database",
             font=(FONT_FAMILY, 11, "bold"),
             fg_color=COLOR_PRIMARY,
             hover_color=COLOR_PRIMARY_HOVER,
@@ -136,7 +136,7 @@ class DatabaseView(ctk.CTkFrame):
 
             ctk.CTkButton(
                 empty_card,
-                text="🎓 Load CollegeDB Sample",
+                text="Load CollegeDB Sample",
                 font=(FONT_FAMILY, 11, "bold"),
                 fg_color=COLOR_PRIMARY,
                 width=180,
@@ -150,9 +150,9 @@ class DatabaseView(ctk.CTkFrame):
 
             card = ctk.CTkFrame(
                 self.cards_scroll,
-                fg_color="#1E293B" if not is_active else "#1E294B",
+                fg_color="#262A2F" if not is_active else "#303B25",
                 border_width=2 if is_active else 1,
-                border_color=COLOR_PRIMARY if is_active else "#334155",
+                border_color=COLOR_PRIMARY if is_active else "#3A4047",
                 corner_radius=10,
                 height=100,
             )
@@ -176,22 +176,18 @@ class DatabaseView(ctk.CTkFrame):
             if is_active:
                 ctk.CTkLabel(
                     name_row,
-                    text=" ● ACTIVE ",
+                    text="ACTIVE",
                     font=(FONT_FAMILY, 9, "bold"),
-                    text_color="#FFFFFF",
+                    text_color="#17191C",
                     fg_color=COLOR_SUCCESS,
                     corner_radius=4,
                 ).pack(side="left", padx=10)
 
-            desc = db_info.get("description") or "No description provided."
-            ctk.CTkLabel(
-                info_col,
-                text=desc,
-                font=(FONT_FAMILY, 10),
-                text_color=COLOR_TEXT_SECONDARY,
-            ).pack(anchor="w", pady=(2, 4))
-
-            meta_text = f"📊 Tables: {db_info['table_count']}   |   📝 Total Records: {db_info['record_count']}   |   📅 Created: {db_info['created_at']}"
+            sample_tag = "  •  Sample database" if db_name.lower() == "collegedb" else ""
+            meta_text = (
+                f"{db_info['table_count']} tables  •  "
+                f"{db_info['record_count']} records{sample_tag}"
+            )
             ctk.CTkLabel(
                 info_col,
                 text=meta_text,
@@ -206,7 +202,7 @@ class DatabaseView(ctk.CTkFrame):
             if not is_active:
                 ctk.CTkButton(
                     action_col,
-                    text="Open DB",
+                    text="Open",
                     font=(FONT_FAMILY, 10, "bold"),
                     fg_color=COLOR_PRIMARY,
                     hover_color=COLOR_PRIMARY_HOVER,
@@ -217,10 +213,10 @@ class DatabaseView(ctk.CTkFrame):
             else:
                 ctk.CTkButton(
                     action_col,
-                    text="View Tables ➔",
+                    text="Open Tables",
                     font=(FONT_FAMILY, 10, "bold"),
                     fg_color=COLOR_SUCCESS,
-                    hover_color="#059669",
+                    hover_color="#8FC51F",
                     width=100,
                     height=30,
                     command=lambda: self.navigate("Tables"),
@@ -230,7 +226,7 @@ class DatabaseView(ctk.CTkFrame):
                 action_col,
                 text="Delete",
                 font=(FONT_FAMILY, 10),
-                fg_color="#334155",
+                fg_color="#3A4047",
                 hover_color=COLOR_DANGER,
                 width=75,
                 height=30,

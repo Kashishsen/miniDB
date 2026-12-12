@@ -75,7 +75,7 @@ class CreateDatabaseDialog(ctk.CTkToplevel):
         self.desc_entry.pack(fill="x", padx=20, pady=(0, 16))
 
         # Error label
-        self.error_label = ctk.CTkLabel(card, text="", font=(FONT_FAMILY, 10), text_color="#EF4444")
+        self.error_label = ctk.CTkLabel(card, text="", font=(FONT_FAMILY, 10), text_color="#D95C5C")
         self.error_label.pack(anchor="w", padx=20, pady=(0, 8))
 
         # Buttons
@@ -85,8 +85,8 @@ class CreateDatabaseDialog(ctk.CTkToplevel):
         ctk.CTkButton(
             btn_row,
             text="Cancel",
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=100,
             command=self.destroy,
         ).pack(side="left")

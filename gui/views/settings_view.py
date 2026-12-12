@@ -66,22 +66,22 @@ class SettingsView(ctk.CTkFrame):
         s1 = self._create_card(settings_scroll, "📁 Storage Configuration", "Persistent local filesystem directory where JSON database files are saved.")
 
         storage_path = self.controller.storage.base_dir
-        path_box = ctk.CTkFrame(s1, fg_color="#141B2D", corner_radius=6)
+        path_box = ctk.CTkFrame(s1, fg_color="#202327", corner_radius=6)
         path_box.pack(fill="x", padx=16, pady=(4, 12))
 
         ctk.CTkLabel(
             path_box,
             text=storage_path,
             font=(FONT_CODE, 10),
-            text_color="#93C5FD",
+            text_color="#A6E22E",
         ).pack(side="left", padx=12, pady=10)
 
         ctk.CTkButton(
             path_box,
             text="Open Folder",
             font=(FONT_FAMILY, 10),
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=90,
             height=28,
             command=lambda: os.startfile(storage_path) if os.name == "nt" else None,
@@ -137,7 +137,7 @@ class SettingsView(ctk.CTkFrame):
             values=["Dark (Recommended)", "Light", "System"],
             width=150,
             height=30,
-            fg_color="#334155",
+            fg_color="#3A4047",
             command=self._change_theme,
         )
         self.theme_menu.pack(side="right")

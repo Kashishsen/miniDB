@@ -42,9 +42,9 @@ class TableGrid(ctk.CTkFrame):
         # Treeview styling
         style.configure(
             "MiniDB.Treeview",
-            background="#161F30",
+            background="#202327",
             foreground=COLOR_TEXT_PRIMARY,
-            fieldbackground="#161F30",
+            fieldbackground="#202327",
             rowheight=30,
             font=(FONT_FAMILY, 10),
             borderwidth=0,
@@ -59,15 +59,15 @@ class TableGrid(ctk.CTkFrame):
         # Header styling
         style.configure(
             "MiniDB.Treeview.Heading",
-            background="#0B0F19",
-            foreground="#93C5FD",
+            background="#17191C",
+            foreground="#A6E22E",
             relief="flat",
             font=(FONT_FAMILY, 10, "bold"),
             padding=(8, 6),
         )
         style.map(
             "MiniDB.Treeview.Heading",
-            background=[("active", "#1E293B")],
+            background=[("active", "#262A2F")],
             foreground=[("active", "#FFFFFF")],
         )
 
@@ -94,8 +94,8 @@ class TableGrid(ctk.CTkFrame):
         self.tree.configure(xscrollcommand=self.hsb.set, yscrollcommand=self.vsb.set)
 
         # Alternating row colors
-        self.tree.tag_configure("oddrow", background="#161F30")
-        self.tree.tag_configure("evenrow", background="#1B2436")
+        self.tree.tag_configure("oddrow", background="#202327")
+        self.tree.tag_configure("evenrow", background="#262A2F")
 
         # Events
         self.tree.bind("<<TreeviewSelect>>", self._on_tree_select)

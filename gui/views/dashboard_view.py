@@ -72,7 +72,7 @@ class DashboardView(ctk.CTkFrame):
             text="Active DB: None",
             font=(FONT_FAMILY, 11, "bold"),
             text_color="#FFFFFF",
-            fg_color="#334155",
+            fg_color="#3A4047",
             corner_radius=20,
             padx=14,
             pady=6,
@@ -116,7 +116,7 @@ class DashboardView(ctk.CTkFrame):
             text_color=COLOR_TEXT_PRIMARY,
         ).pack(side="left")
 
-        self.ops_scroll = ctk.CTkScrollableFrame(left_panel, fg_color="#141B2D", corner_radius=8)
+        self.ops_scroll = ctk.CTkScrollableFrame(left_panel, fg_color="#202327", corner_radius=8)
         self.ops_scroll.grid(row=1, column=0, sticky="nsew", padx=16, pady=(0, 12))
 
         # Right Panel: Recent SQL Queries (Stack) + Quick Actions
@@ -154,7 +154,7 @@ class DashboardView(ctk.CTkFrame):
             text="🎓 CollegeDB Demo",
             font=(FONT_FAMILY, 10, "bold"),
             fg_color=COLOR_ACCENT,
-            hover_color="#7C3AED",
+            hover_color="#8FC51F",
             height=30,
             command=self._on_load_sample,
         ).pack(side="left", padx=6, expand=True, fill="x")
@@ -180,7 +180,7 @@ class DashboardView(ctk.CTkFrame):
             text_color=COLOR_TEXT_PRIMARY,
         ).pack(side="left")
 
-        self.queries_scroll = ctk.CTkScrollableFrame(right_panel, fg_color="#141B2D", corner_radius=8)
+        self.queries_scroll = ctk.CTkScrollableFrame(right_panel, fg_color="#202327", corner_radius=8)
         self.queries_scroll.grid(row=2, column=0, sticky="nsew", padx=16, pady=(0, 12))
 
     def _create_kpi_card(self, parent, col: int, title: str, value: str, accent_color: str):
@@ -218,7 +218,7 @@ class DashboardView(ctk.CTkFrame):
         else:
             self.active_db_badge.configure(
                 text="Active DB: None (Open DB)",
-                fg_color="#475569",
+                fg_color="#3A4047",
             )
 
         # Update KPI Cards
@@ -242,11 +242,11 @@ class DashboardView(ctk.CTkFrame):
         else:
             # Display recent items
             for op in reversed(ops[-15:]):
-                item_card = ctk.CTkFrame(self.ops_scroll, fg_color="#1E293B", corner_radius=6, height=36)
+                item_card = ctk.CTkFrame(self.ops_scroll, fg_color="#262A2F", corner_radius=6, height=36)
                 item_card.pack(fill="x", pady=2, padx=2)
 
                 status_color = COLOR_SUCCESS if op.get("status") == "SUCCESS" else (
-                    "#38BDF8" if op.get("status") == "INFO" else "#EF4444"
+                    "#A6E22E" if op.get("status") == "INFO" else "#D95C5C"
                 )
 
                 # Status pill
@@ -293,8 +293,8 @@ class DashboardView(ctk.CTkFrame):
                     self.queries_scroll,
                     text=q if len(q) < 45 else q[:42] + "...",
                     font=(FONT_CODE, 10),
-                    fg_color="#1E293B",
-                    hover_color="#2D3B4F",
+                    fg_color="#262A2F",
+                    hover_color="#30353B",
                     anchor="w",
                     height=28,
                     command=lambda sql=q: self._open_query_in_editor(sql),

@@ -13,33 +13,33 @@ ACADEMIC_COURSE = "BCA (Bachelor of Computer Applications)"
 PROJECT_CATEGORY = "Data Structures & Algorithms DBMS Project"
 
 # Dimensions
-WINDOW_WIDTH = 1200
-WINDOW_HEIGHT = 760
-MIN_WINDOW_WIDTH = 980
-MIN_WINDOW_HEIGHT = 650
+WINDOW_WIDTH = 1360
+WINDOW_HEIGHT = 820
+MIN_WINDOW_WIDTH = 1050
+MIN_WINDOW_HEIGHT = 680
 
-# Modern Dark Theme Color Palette
-COLOR_BG_DARK = "#0A0E1A"        # Deep midnight navy main window background
-COLOR_SURFACE_DARK = "#111827"   # Secondary dark container background
-COLOR_CARD_DARK = "#1E293B"      # Dark slate card surface
-COLOR_CARD_HOVER = "#273549"     # Card hover state
-COLOR_BORDER = "#334155"         # Subtle borders
+# Minimal charcoal, gray and lime theme
+COLOR_BG_DARK = "#17191C"
+COLOR_SURFACE_DARK = "#202327"
+COLOR_CARD_DARK = "#262A2F"
+COLOR_CARD_HOVER = "#30353B"
+COLOR_BORDER = "#3A4047"
 
-# Accents
-COLOR_PRIMARY = "#6366F1"        # Modern Indigo / Purple accent
-COLOR_PRIMARY_HOVER = "#4F46E5"  # Darker Indigo for buttons
-COLOR_ACCENT = "#8B5CF6"         # Violet accent
-COLOR_ACCENT_HOVER = "#7C3AED"   # Deep Violet
-COLOR_CYAN = "#06B6D4"           # Cyan accent for metrics
-COLOR_SUCCESS = "#10B981"        # Emerald Green
-COLOR_WARNING = "#F59E0B"        # Amber Warning
-COLOR_DANGER = "#EF4444"         # Crimson Danger
-COLOR_DANGER_HOVER = "#DC2626"
+# Lime accents
+COLOR_PRIMARY = "#A6E22E"
+COLOR_PRIMARY_HOVER = "#8FC51F"
+COLOR_ACCENT = "#B5E853"
+COLOR_ACCENT_HOVER = "#9ACB32"
+COLOR_CYAN = "#A6E22E"
+COLOR_SUCCESS = "#A6E22E"
+COLOR_WARNING = "#D6B84A"
+COLOR_DANGER = "#D95C5C"
+COLOR_DANGER_HOVER = "#BD4545"
 
-# Typography Colors
-COLOR_TEXT_PRIMARY = "#F8FAFC"   # Bright crisp text
-COLOR_TEXT_SECONDARY = "#94A3B8" # Muted slate text
-COLOR_TEXT_MUTED = "#64748B"     # Dim text for hints/subtitles
+# Typography
+COLOR_TEXT_PRIMARY = "#F1F3F4"
+COLOR_TEXT_SECONDARY = "#C0C5CA"
+COLOR_TEXT_MUTED = "#858D95"
 
 # Fonts
 FONT_FAMILY = "Segoe UI"

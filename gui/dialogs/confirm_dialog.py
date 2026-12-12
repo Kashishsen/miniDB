@@ -62,7 +62,7 @@ class ConfirmDialog(ctk.CTkToplevel):
             card,
             text="⚠️ Confirm Action",
             font=(FONT_FAMILY, 15, "bold"),
-            text_color="#FCA5A5",
+            text_color="#F1B2B2",
         )
         title_lbl.pack(anchor="w", padx=20, pady=(16, 8))
 
@@ -82,8 +82,8 @@ class ConfirmDialog(ctk.CTkToplevel):
         cancel_btn = ctk.CTkButton(
             btn_row,
             text="Cancel",
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=100,
             command=self.destroy,
         )

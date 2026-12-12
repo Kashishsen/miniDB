@@ -79,8 +79,8 @@ class PerformanceView(ctk.CTkFrame):
             btn_box,
             text="Test 100",
             font=(FONT_FAMILY, 10),
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=75,
             height=30,
             command=lambda: self._start_benchmark([100]),
@@ -91,8 +91,8 @@ class PerformanceView(ctk.CTkFrame):
             btn_box,
             text="Test 1,000",
             font=(FONT_FAMILY, 10),
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=85,
             height=30,
             command=lambda: self._start_benchmark([1000]),
@@ -103,8 +103,8 @@ class PerformanceView(ctk.CTkFrame):
             btn_box,
             text="Test 10,000",
             font=(FONT_FAMILY, 10),
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=90,
             height=30,
             command=lambda: self._start_benchmark([10000]),
@@ -115,8 +115,8 @@ class PerformanceView(ctk.CTkFrame):
             btn_box,
             text="Test 50,000",
             font=(FONT_FAMILY, 10),
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=90,
             height=30,
             command=lambda: self._start_benchmark([50000]),
@@ -176,7 +176,7 @@ class PerformanceView(ctk.CTkFrame):
             text_color=COLOR_TEXT_PRIMARY,
         ).grid(row=0, column=0, sticky="w", padx=16, pady=(12, 6))
 
-        self.table_scroll = ctk.CTkScrollableFrame(left_panel, fg_color="#141B2D", corner_radius=8)
+        self.table_scroll = ctk.CTkScrollableFrame(left_panel, fg_color="#202327", corner_radius=8)
         self.table_scroll.grid(row=1, column=0, sticky="nsew", padx=16, pady=(0, 14))
 
         # Right Panel: Graphical Canvas Chart
@@ -198,9 +198,9 @@ class PerformanceView(ctk.CTkFrame):
         # Canvas for drawing bar chart
         self.chart_canvas = tk.Canvas(
             right_panel,
-            bg="#111827",
+            bg="#202327",
             highlightthickness=1,
-            highlightbackground="#334155",
+            highlightbackground="#3A4047",
         )
         self.chart_canvas.grid(row=1, column=0, sticky="nsew", padx=16, pady=(0, 14))
         self.chart_canvas.bind("<Configure>", lambda e: self._draw_chart())
@@ -248,18 +248,18 @@ class PerformanceView(ctk.CTkFrame):
             return
 
         # Header card
-        hdr = ctk.CTkFrame(self.table_scroll, fg_color="#1E293B", corner_radius=6)
+        hdr = ctk.CTkFrame(self.table_scroll, fg_color="#262A2F", corner_radius=6)
         hdr.pack(fill="x", pady=2)
         hdr.grid_columnconfigure((0, 1, 2, 3), weight=1)
 
-        ctk.CTkLabel(hdr, text="Algorithm", font=(FONT_FAMILY, 10, "bold"), text_color="#93C5FD").grid(row=0, column=0, padx=8, pady=6, sticky="w")
-        ctk.CTkLabel(hdr, text="Complexity", font=(FONT_FAMILY, 10, "bold"), text_color="#93C5FD").grid(row=0, column=1, padx=8, pady=6)
-        ctk.CTkLabel(hdr, text="Time (µs)", font=(FONT_FAMILY, 10, "bold"), text_color="#93C5FD").grid(row=0, column=2, padx=8, pady=6)
-        ctk.CTkLabel(hdr, text="Comparisons", font=(FONT_FAMILY, 10, "bold"), text_color="#93C5FD").grid(row=0, column=3, padx=8, pady=6)
+        ctk.CTkLabel(hdr, text="Algorithm", font=(FONT_FAMILY, 10, "bold"), text_color="#A6E22E").grid(row=0, column=0, padx=8, pady=6, sticky="w")
+        ctk.CTkLabel(hdr, text="Complexity", font=(FONT_FAMILY, 10, "bold"), text_color="#A6E22E").grid(row=0, column=1, padx=8, pady=6)
+        ctk.CTkLabel(hdr, text="Time (µs)", font=(FONT_FAMILY, 10, "bold"), text_color="#A6E22E").grid(row=0, column=2, padx=8, pady=6)
+        ctk.CTkLabel(hdr, text="Comparisons", font=(FONT_FAMILY, 10, "bold"), text_color="#A6E22E").grid(row=0, column=3, padx=8, pady=6)
 
         # For each size tested
         for size in sorted(self.benchmark_data.keys()):
-            size_hdr = ctk.CTkFrame(self.table_scroll, fg_color="#0F172A", corner_radius=4)
+            size_hdr = ctk.CTkFrame(self.table_scroll, fg_color="#1D2024", corner_radius=4)
             size_hdr.pack(fill="x", pady=(8, 2))
             ctk.CTkLabel(
                 size_hdr,
@@ -270,7 +270,7 @@ class PerformanceView(ctk.CTkFrame):
 
             results = self.benchmark_data[size]
             for r in results:
-                row_card = ctk.CTkFrame(self.table_scroll, fg_color="#1A2234", corner_radius=4)
+                row_card = ctk.CTkFrame(self.table_scroll, fg_color="#262A2F", corner_radius=4)
                 row_card.pack(fill="x", pady=1)
                 row_card.grid_columnconfigure((0, 1, 2, 3), weight=1)
 
@@ -306,7 +306,7 @@ class PerformanceView(ctk.CTkFrame):
         self.chart_canvas.create_text(
             w // 2, 20,
             text=f"Search Execution Time in Nanoseconds (N = {max_size:,})",
-            fill="#F8FAFC",
+            fill="#F1F3F4",
             font=(FONT_FAMILY, 11, "bold"),
         )
 
@@ -319,8 +319,8 @@ class PerformanceView(ctk.CTkFrame):
             y = margin_top + chart_h - (i / grid_steps) * chart_h
             val = (i / grid_steps) * max_time
             val_str = f"{int(val):,} ns"
-            self.chart_canvas.create_line(margin_left, y, w - margin_right, y, fill="#1E293B", dash=(2, 4))
-            self.chart_canvas.create_text(margin_left - 8, y, text=val_str, fill="#94A3B8", font=(FONT_CODE, 8), anchor="e")
+            self.chart_canvas.create_line(margin_left, y, w - margin_right, y, fill="#262A2F", dash=(2, 4))
+            self.chart_canvas.create_text(margin_left - 8, y, text=val_str, fill="#C0C5CA", font=(FONT_CODE, 8), anchor="e")
 
         # Color mapping for each algorithm
         colors = {
@@ -345,16 +345,16 @@ class PerformanceView(ctk.CTkFrame):
             y1 = margin_top + chart_h
             y0 = y1 - bar_height
 
-            color = colors.get(r.algorithm, "#38BDF8")
+            color = colors.get(r.algorithm, "#A6E22E")
 
             # Draw bar rectangle
-            self.chart_canvas.create_rectangle(x0, y0, x1, y1, fill=color, outline="#334155")
+            self.chart_canvas.create_rectangle(x0, y0, x1, y1, fill=color, outline="#3A4047")
 
             # Timing label above bar
             time_label = f"{r.execution_time_ns:,} ns"
-            self.chart_canvas.create_text(x_center, y0 - 8, text=time_label, fill="#F8FAFC", font=(FONT_CODE, 8, "bold"))
+            self.chart_canvas.create_text(x_center, y0 - 8, text=time_label, fill="#F1F3F4", font=(FONT_CODE, 8, "bold"))
 
             # Algorithm label below X axis
             short_name = r.algorithm.replace(" Search", "").replace(" Table", "")
-            self.chart_canvas.create_text(x_center, y1 + 14, text=short_name, fill="#94A3B8", font=(FONT_FAMILY, 9, "bold"))
-            self.chart_canvas.create_text(x_center, y1 + 28, text=r.complexity, fill="#64748B", font=(FONT_CODE, 8))
+            self.chart_canvas.create_text(x_center, y1 + 14, text=short_name, fill="#C0C5CA", font=(FONT_FAMILY, 9, "bold"))
+            self.chart_canvas.create_text(x_center, y1 + 28, text=r.complexity, fill="#858D95", font=(FONT_CODE, 8))

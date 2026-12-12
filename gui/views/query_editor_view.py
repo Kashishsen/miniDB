@@ -72,7 +72,7 @@ class QueryEditorView(ctk.CTkFrame):
             text="▶ Run Query",
             font=(FONT_FAMILY, 11, "bold"),
             fg_color=COLOR_SUCCESS,
-            hover_color="#059669",
+            hover_color="#8FC51F",
             width=110,
             height=32,
             command=self._on_run_query,
@@ -82,8 +82,8 @@ class QueryEditorView(ctk.CTkFrame):
             toolbar,
             text="Clear",
             font=(FONT_FAMILY, 10),
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=70,
             height=32,
             command=self._on_clear_editor,
@@ -104,7 +104,7 @@ class QueryEditorView(ctk.CTkFrame):
             ],
             width=220,
             height=32,
-            fg_color="#1E293B",
+            fg_color="#262A2F",
             command=self._on_template_selected,
         )
         self.template_menu.pack(side="right", padx=14)
@@ -113,10 +113,10 @@ class QueryEditorView(ctk.CTkFrame):
         self.editor_text = ctk.CTkTextbox(
             main_box,
             font=(FONT_CODE, 12),
-            fg_color="#111827",
-            text_color="#F8FAFC",
+            fg_color="#202327",
+            text_color="#F1F3F4",
             border_width=1,
-            border_color="#334155",
+            border_color="#3A4047",
             corner_radius=8,
             height=130,
         )
@@ -141,7 +141,7 @@ class QueryEditorView(ctk.CTkFrame):
             text=" READY ",
             font=(FONT_FAMILY, 9, "bold"),
             text_color="#FFFFFF",
-            fg_color="#475569",
+            fg_color="#3A4047",
             corner_radius=4,
         )
         self.status_pill.pack(side="left", padx=(0, 8))
@@ -158,7 +158,7 @@ class QueryEditorView(ctk.CTkFrame):
             self.results_header,
             text="",
             font=(FONT_FAMILY, 10, "bold"),
-            text_color="#93C5FD",
+            text_color="#A6E22E",
         )
         self.time_lbl.pack(side="right")
 
@@ -182,7 +182,7 @@ class QueryEditorView(ctk.CTkFrame):
             justify="left",
         ).grid(row=0, column=0, sticky="w", padx=14, pady=12)
 
-        self.history_scroll = ctk.CTkScrollableFrame(right_panel, fg_color="#141B2D", corner_radius=8)
+        self.history_scroll = ctk.CTkScrollableFrame(right_panel, fg_color="#202327", corner_radius=8)
         self.history_scroll.grid(row=1, column=0, sticky="nsew", padx=14, pady=(0, 14))
 
     def refresh(self):
@@ -205,8 +205,8 @@ class QueryEditorView(ctk.CTkFrame):
                 self.history_scroll,
                 text=q if len(q) < 32 else q[:29] + "...",
                 font=(FONT_CODE, 9),
-                fg_color="#1E293B",
-                hover_color="#2D3B4F",
+                fg_color="#262A2F",
+                hover_color="#30353B",
                 anchor="w",
                 height=26,
                 command=lambda sql=q: self.set_sql_text(sql),
@@ -232,7 +232,7 @@ class QueryEditorView(ctk.CTkFrame):
             self.results_grid.set_data(result.columns, result.rows)
         else:
             self.status_pill.configure(text=" ERROR ", fg_color=COLOR_DANGER)
-            self.status_msg.configure(text=result.message, text_color="#FCA5A5")
+            self.status_msg.configure(text=result.message, text_color="#F1B2B2")
             self.time_lbl.configure(text=f"⏱ {result.execution_time_ms:.3f} ms")
             self.results_grid.clear()
 

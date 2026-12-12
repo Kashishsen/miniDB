@@ -12,7 +12,7 @@ Tested against 100, 1,000, 10,000, and 50,000 records with real execution timing
 
 import time
 import random
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from dsa.hash_table import HashTable
 from dsa.bst import BinarySearchTree
 from dsa.searching import linear_search, binary_search

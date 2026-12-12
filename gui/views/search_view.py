@@ -83,7 +83,7 @@ class SearchView(ctk.CTkFrame):
             values=["None"],
             width=140,
             height=32,
-            fg_color="#1E293B",
+            fg_color="#262A2F",
             command=self._on_table_selected,
         )
         self.table_menu.pack()
@@ -92,7 +92,7 @@ class SearchView(ctk.CTkFrame):
         c_box = ctk.CTkFrame(controls_row, fg_color="transparent")
         c_box.pack(side="left", padx=12)
         ctk.CTkLabel(c_box, text="Search Column", font=(FONT_FAMILY, 10, "bold"), text_color=COLOR_TEXT_SECONDARY).pack(anchor="w")
-        self.col_menu = ctk.CTkOptionMenu(c_box, values=["None"], width=140, height=32, fg_color="#1E293B")
+        self.col_menu = ctk.CTkOptionMenu(c_box, values=["None"], width=140, height=32, fg_color="#262A2F")
         self.col_menu.pack()
 
         # Select Algorithm
@@ -109,7 +109,7 @@ class SearchView(ctk.CTkFrame):
             ],
             width=200,
             height=32,
-            fg_color="#1E293B",
+            fg_color="#262A2F",
         )
         self.algo_menu.pack()
 
@@ -145,7 +145,7 @@ class SearchView(ctk.CTkFrame):
         results_panel.grid_columnconfigure(0, weight=1)
 
         # Metrics Card Row
-        metrics_bar = ctk.CTkFrame(results_panel, fg_color="#141B2D", corner_radius=8, height=45)
+        metrics_bar = ctk.CTkFrame(results_panel, fg_color="#202327", corner_radius=8, height=45)
         metrics_bar.grid(row=0, column=0, sticky="ew", padx=16, pady=(12, 8))
         metrics_bar.grid_propagate(False)
 
@@ -154,7 +154,7 @@ class SearchView(ctk.CTkFrame):
             text="ALGORITHM: NONE",
             font=(FONT_FAMILY, 9, "bold"),
             text_color="#FFFFFF",
-            fg_color="#334155",
+            fg_color="#3A4047",
             corner_radius=4,
             padx=8,
             pady=4,
@@ -173,7 +173,7 @@ class SearchView(ctk.CTkFrame):
             metrics_bar,
             text="Execution Time: 0.000 ms",
             font=(FONT_FAMILY, 10, "bold"),
-            text_color="#93C5FD",
+            text_color="#A6E22E",
         )
         self.time_lbl.pack(side="left", padx=16)
 

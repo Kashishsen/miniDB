@@ -79,7 +79,7 @@ class CreateTableDialog(ctk.CTkToplevel):
         ).pack(anchor="w", padx=20, pady=(4, 4))
 
         # Scrollable Frame for dynamic columns
-        self.cols_scroll = ctk.CTkScrollableFrame(card, fg_color="#141B2D", height=240, corner_radius=8)
+        self.cols_scroll = ctk.CTkScrollableFrame(card, fg_color="#202327", height=240, corner_radius=8)
         self.cols_scroll.pack(fill="both", expand=True, padx=20, pady=(0, 8))
 
         # Add initial primary key column
@@ -93,8 +93,8 @@ class CreateTableDialog(ctk.CTkToplevel):
         ctk.CTkButton(
             tool_row,
             text="+ Add Another Column",
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=160,
             height=28,
             font=(FONT_FAMILY, 10, "bold"),
@@ -102,7 +102,7 @@ class CreateTableDialog(ctk.CTkToplevel):
         ).pack(side="left")
 
         # Error label
-        self.error_label = ctk.CTkLabel(card, text="", font=(FONT_FAMILY, 10), text_color="#EF4444")
+        self.error_label = ctk.CTkLabel(card, text="", font=(FONT_FAMILY, 10), text_color="#D95C5C")
         self.error_label.pack(anchor="w", padx=20, pady=(0, 4))
 
         # Bottom Buttons
@@ -112,8 +112,8 @@ class CreateTableDialog(ctk.CTkToplevel):
         ctk.CTkButton(
             btn_row,
             text="Cancel",
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=100,
             command=self.destroy,
         ).pack(side="left")
@@ -128,7 +128,7 @@ class CreateTableDialog(ctk.CTkToplevel):
         ).pack(side="right")
 
     def _add_column_row(self, default_name: str = "", default_type: str = "STRING", default_pk: bool = False):
-        row_frame = ctk.CTkFrame(self.cols_scroll, fg_color="#1E293B", corner_radius=6, height=36)
+        row_frame = ctk.CTkFrame(self.cols_scroll, fg_color="#262A2F", corner_radius=6, height=36)
         row_frame.pack(fill="x", pady=3, padx=2)
 
         # Col Name
@@ -143,7 +143,7 @@ class CreateTableDialog(ctk.CTkToplevel):
             values=SUPPORTED_DATA_TYPES,
             width=100,
             height=30,
-            fg_color="#334155",
+            fg_color="#3A4047",
             button_color=COLOR_PRIMARY,
         )
         type_dropdown.set(default_type)
@@ -168,7 +168,7 @@ class CreateTableDialog(ctk.CTkToplevel):
             text="✕",
             width=28,
             height=28,
-            fg_color="#475569",
+            fg_color="#3A4047",
             hover_color=COLOR_DANGER,
             font=(FONT_FAMILY, 10, "bold"),
             command=lambda: self._remove_column_row(row_info),

@@ -70,7 +70,7 @@ class TableView(ctk.CTkFrame):
         ).grid(row=1, column=0, sticky="ew", padx=14, pady=(0, 10))
 
         # Tables scroll list
-        self.tables_scroll = ctk.CTkScrollableFrame(left_panel, fg_color="#141B2D", corner_radius=8)
+        self.tables_scroll = ctk.CTkScrollableFrame(left_panel, fg_color="#202327", corner_radius=8)
         self.tables_scroll.grid(row=2, column=0, sticky="nsew", padx=14, pady=(0, 14))
 
         # -------------------------------------------------------------
@@ -97,7 +97,7 @@ class TableView(ctk.CTkFrame):
             self.header_frame,
             text="Drop Table",
             font=(FONT_FAMILY, 10),
-            fg_color="#334155",
+            fg_color="#3A4047",
             hover_color=COLOR_DANGER,
             width=90,
             height=28,
@@ -106,7 +106,7 @@ class TableView(ctk.CTkFrame):
         self.drop_table_btn.pack(side="right")
 
         # Schema & Sorting Controls Bar
-        controls_frame = ctk.CTkFrame(self.right_panel, fg_color="#141B2D", corner_radius=8)
+        controls_frame = ctk.CTkFrame(self.right_panel, fg_color="#202327", corner_radius=8)
         controls_frame.grid(row=1, column=0, sticky="ew", padx=16, pady=(0, 8))
 
         # CRUD buttons row
@@ -127,8 +127,8 @@ class TableView(ctk.CTkFrame):
             crud_box,
             text="✏ Edit",
             font=(FONT_FAMILY, 11),
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             height=30,
             width=80,
             command=self._on_edit_record,
@@ -139,7 +139,7 @@ class TableView(ctk.CTkFrame):
             crud_box,
             text="🗑 Delete",
             font=(FONT_FAMILY, 11),
-            fg_color="#334155",
+            fg_color="#3A4047",
             hover_color=COLOR_DANGER,
             height=30,
             width=80,
@@ -152,7 +152,7 @@ class TableView(ctk.CTkFrame):
         sort_box.pack(side="right")
 
         ctk.CTkLabel(sort_box, text="Sort by:", font=(FONT_FAMILY, 10)).pack(side="left", padx=(0, 4))
-        self.sort_col_menu = ctk.CTkOptionMenu(sort_box, values=["None"], width=100, height=28, fg_color="#1E293B")
+        self.sort_col_menu = ctk.CTkOptionMenu(sort_box, values=["None"], width=100, height=28, fg_color="#262A2F")
         self.sort_col_menu.pack(side="left", padx=4)
 
         self.sort_algo_menu = ctk.CTkOptionMenu(
@@ -160,11 +160,11 @@ class TableView(ctk.CTkFrame):
             values=["Merge Sort (Stable)", "Quick Sort"],
             width=140,
             height=28,
-            fg_color="#1E293B",
+            fg_color="#262A2F",
         )
         self.sort_algo_menu.pack(side="left", padx=4)
 
-        self.sort_order_menu = ctk.CTkOptionMenu(sort_box, values=["Ascending", "Descending"], width=100, height=28, fg_color="#1E293B")
+        self.sort_order_menu = ctk.CTkOptionMenu(sort_box, values=["Ascending", "Descending"], width=100, height=28, fg_color="#262A2F")
         self.sort_order_menu.pack(side="left", padx=4)
 
         ctk.CTkButton(
@@ -172,7 +172,7 @@ class TableView(ctk.CTkFrame):
             text="Sort",
             font=(FONT_FAMILY, 10, "bold"),
             fg_color=COLOR_ACCENT,
-            hover_color="#7C3AED",
+            hover_color="#8FC51F",
             width=60,
             height=28,
             command=self._on_custom_sort,
@@ -233,8 +233,8 @@ class TableView(ctk.CTkFrame):
                 self.tables_scroll,
                 text=f"  {tname}",
                 font=(FONT_FAMILY, 11, "bold" if is_active else "normal"),
-                fg_color=COLOR_PRIMARY if is_active else "#1E293B",
-                hover_color=COLOR_PRIMARY_HOVER if is_active else "#2D3B4F",
+                fg_color=COLOR_PRIMARY if is_active else "#262A2F",
+                hover_color=COLOR_PRIMARY_HOVER if is_active else "#30353B",
                 anchor="w",
                 height=32,
                 command=lambda name=tname: self._select_table(name),

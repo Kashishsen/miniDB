@@ -98,7 +98,7 @@ class RecordDialog(ctk.CTkToplevel):
                 field_box,
                 text=label_text,
                 font=(FONT_FAMILY, 10, "bold" if col.is_primary_key else "normal"),
-                text_color="#93C5FD" if col.is_primary_key else COLOR_TEXT_PRIMARY,
+                text_color="#A6E22E" if col.is_primary_key else COLOR_TEXT_PRIMARY,
             )
             lbl.pack(anchor="w", pady=(0, 2))
 
@@ -122,7 +122,7 @@ class RecordDialog(ctk.CTkToplevel):
             self.field_entries[col.name] = entry
 
         # Error label
-        self.error_label = ctk.CTkLabel(card, text="", font=(FONT_FAMILY, 10), text_color="#EF4444")
+        self.error_label = ctk.CTkLabel(card, text="", font=(FONT_FAMILY, 10), text_color="#D95C5C")
         self.error_label.pack(anchor="w", padx=20, pady=(0, 4))
 
         # Bottom Action Buttons
@@ -132,8 +132,8 @@ class RecordDialog(ctk.CTkToplevel):
         ctk.CTkButton(
             btn_row,
             text="Cancel",
-            fg_color="#334155",
-            hover_color="#475569",
+            fg_color="#3A4047",
+            hover_color="#3A4047",
             width=100,
             command=self.destroy,
         ).pack(side="left")
