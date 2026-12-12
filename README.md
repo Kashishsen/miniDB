@@ -1,11 +1,5 @@
 # MiniDB — Mini Database Management System
 
-> **Academic Project:** Bachelor of Computer Applications (BCA) — 2nd Year  
-> **Course:** Data Structures & Algorithms / Database Management Systems  
-> **Platform:** Windows Desktop Application  
-> **GUI Framework:** CustomTkinter (Modern Dark Navy Theme)  
-> **Persistence:** Local JSON Filesystem  
-
 ---
 
 ## 1. Project Overview
